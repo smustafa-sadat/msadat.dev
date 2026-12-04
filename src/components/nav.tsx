@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { cx } from "@/lib/cx";
+import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type NavItem = { href: string; label: string; hideOnSmall?: boolean };
@@ -17,12 +18,8 @@ export function Nav({ showWriting }: { showWriting: boolean }) {
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-paper/88 backdrop-blur-md print:hidden">
       <nav aria-label="Main" className="shell flex h-[68px] items-center justify-between">
-        <Link
-          href="/"
-          aria-label={`${site.name}, home`}
-          className="font-expanded text-[16px] font-extrabold tracking-[0.01em] uppercase"
-        >
-          {site.logo}
+        <Link href="/" aria-label={`${site.name}, home`} className="-m-2 p-2">
+          <Logo className="h-[26px] w-auto" />
         </Link>
         <div className="flex items-center gap-[18px] sm:gap-[30px]">
           <ul className="flex gap-[18px] sm:gap-[30px]">

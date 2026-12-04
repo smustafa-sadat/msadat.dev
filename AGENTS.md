@@ -25,13 +25,14 @@ This Next.js version is newer than most training data. Check `node_modules/next/
 - Contact form: `src/components/contact-form.tsx` (UI), `src/lib/contact.ts` (validation shared by browser and server), `src/lib/contact-handler.ts` (the API: checks, rate limit, Resend). `worker.ts` is the Worker entry and calls the handler for `/api/contact`.
 - `content/blog/*.mdx`: posts. Frontmatter `title`, `date`, `summary` required; `tags`, `updated`, `draft` optional. Start from `post-template.mdx`.
 - `scripts/posts.mjs` → `src/generated/posts.ts` (gitignored). Workers has no filesystem at request time, so post metadata is compiled in. `next.config.ts` runs it for dev and build.
-- `src/assets/fonts/`: static Archivo TTFs, only for build-time OG images.
+- `src/assets/fonts/`: static Archivo TTFs (Medium, Bold), only for build-time OG images.
 
 ## Design rules (from the brief, don't reinvent)
 
 - Tokens in `src/app/globals.css`: `paper`, `ink`, `faint`, `line`, `lapis`, `lapis-soft`, plus `danger` for form errors only. Use them as Tailwind colors (`text-faint`, `border-line`). No new colors without a reason.
 - Light/dark: every token is `light-dark(light, dark)`, so components never need theme logic. Default follows the system; the nav toggle (`theme-toggle.tsx`) stores an override in `localStorage.theme` and sets `<html data-theme>`, applied before paint by the inline script in `layout.tsx` (`src/lib/theme.ts`). For one-off differences use the `dark:` variant, which respects both. Text on lapis uses `--on-lapis` (white on light, near-black on dark) for contrast.
-- One font: Archivo variable. Logo/name ultra-expanded (`font-expanded`, uppercase); everything else normal width. Tight tracking on headlines.
+- Logo: the `<M/>` mark (lapis brackets, ink M). Paths live in `src/lib/logo.ts`; `<Logo>` (`src/components/logo.tsx`) draws it in the header, `logoMark()` in `src/lib/og.tsx` in the OG and apple icons. `src/app/icon.svg` copies the paths with a heavier stroke for 16px tabs and switches colors with `prefers-color-scheme`. Source file: `docs/logo-source.png`. Don't set the name as a text logo.
+- One font: Archivo variable, weight axis only (the width axis was dropped with the old wordmark). Tight tracking on headlines.
 - `.shell` = 1060px max width, 28px gutters. Sections are `<Section>`: 1px top line, ~110px vertical padding.
 - Minimal, small interactions. Only the hero animates on load. Everything respects `prefers-reduced-motion`.
 - Work is expandable rows, never cards.

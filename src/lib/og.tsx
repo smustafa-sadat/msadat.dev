@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { logo, logoViewBox } from "@/lib/logo";
 
 /**
  * Shared 1200×630 Open Graph card. Every OG route is prerendered at build time,
@@ -10,7 +11,7 @@ import { site } from "@/content/site";
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
-const colors = {
+export const colors = {
   paper: "#fdfdfc",
   ink: "#201e1a",
   faint: "#6e6a62",
@@ -26,13 +27,33 @@ function fonts() {
   return [
     { name: "Archivo", data: font("Archivo-Medium.ttf"), weight: 500 as const, style: "normal" as const },
     { name: "Archivo", data: font("Archivo-Bold.ttf"), weight: 700 as const, style: "normal" as const },
-    {
-      name: "Archivo Expanded",
-      data: font("Archivo-ExpandedExtraBold.ttf"),
-      weight: 800 as const,
-      style: "normal" as const,
-    },
   ];
+}
+
+/** The <M/> mark with fixed colors, for Satori (no CSS variables here). */
+export function logoMark(width: number) {
+  return (
+    <svg
+      width={width}
+      height={(width * logo.height) / logo.width}
+      viewBox={logoViewBox}
+      fill="none"
+      strokeWidth={logo.stroke}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <g stroke={colors.ink}>
+        {logo.ink.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      <g stroke={colors.lapis}>
+        {logo.lapis.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+    </svg>
+  );
 }
 
 const words = (text = "") => text.split(/\s+/).filter(Boolean);
@@ -64,9 +85,7 @@ export function ogImage({ label, title, accent, titleSize = 104, footer }: OgCar
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ fontFamily: "Archivo Expanded", fontWeight: 800, fontSize: 30, letterSpacing: 0.3 }}>
-            {site.logo.toUpperCase()}
-          </div>
+          {logoMark(104)}
           <div style={{ display: "flex", fontSize: 25, fontWeight: 500, color: colors.faint }}>
             {label}
           </div>

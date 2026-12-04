@@ -292,8 +292,3 @@
 }
 
 /* ── Utilities ──────────────────────────────────────────────────────── */
-
-/* Archivo's width axis: the logo and name are set ultra-expanded. */
-@utility font-expanded {
-  font-variation-settings: "wdth" 125;
-}

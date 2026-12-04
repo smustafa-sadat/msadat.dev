@@ -24,7 +24,6 @@ export type ExperienceItem = {
 
 export const site = {
   name: "Mustafa Sadat",
-  logo: "M·Sadat",
   url: "https://msadat.dev",
   domain: "msadat.dev",
   title: "Mustafa Sadat · Remote full-stack engineer",

@@ -7,10 +7,9 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import "./globals.css";
 
-// One family. Variable weight plus the width axis, so the logo can go ultra-expanded.
+// One family, variable weight. (The logo is an SVG mark, so the width axis isn't needed.)
 const archivo = Archivo({
   subsets: ["latin"],
-  axes: ["wdth"],
   variable: "--font-archivo",
   display: "swap",
 });
