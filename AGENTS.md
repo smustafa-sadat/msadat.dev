@@ -37,7 +37,7 @@ This Next.js version is newer than most training data. Check `node_modules/next/
 - Minimal, small interactions. Only the hero animates on load. Everything respects `prefers-reduced-motion`.
 - Work is expandable rows, never cards.
 - Email CTAs are `<EmailLink>`: a "Let's talk" mailto link, not the address and not a copy button. No availability status line. (Both changed at Mustafa's request, 2026-12-04; see the brief's decisions log.)
-- Contact form fields are underlines, not boxes. It works without JavaScript (plain POST, then `/contact/thanks`); with JavaScript it validates inline and shows the sent state in place. Copy lives in `contact.form` in `site.ts`.
+- Contact form fields are underlines with floating labels, not boxes. The label sits inside the empty field and floats up on focus or input; it's pure CSS (`peer` + `:placeholder-shown`, so inputs need `placeholder=" "`), and works before hydration. It works without JavaScript (plain POST, then `/contact/thanks`); with JavaScript it validates inline and shows the sent state in place. Copy lives in `contact.form` in `site.ts`.
 
 ## Copy rules
 

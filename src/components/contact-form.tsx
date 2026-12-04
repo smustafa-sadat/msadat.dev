@@ -119,6 +119,7 @@ export function ContactForm() {
             autoComplete="name"
             required
             maxLength={CONTACT_LIMITS.name}
+            placeholder=" "
             {...fieldProps("name", errors.name)}
           />
         </Field>
@@ -129,6 +130,7 @@ export function ContactForm() {
             inputMode="email"
             required
             maxLength={CONTACT_LIMITS.email}
+            placeholder=" "
             {...fieldProps("email", errors.email)}
           />
         </Field>
@@ -183,8 +185,27 @@ export function ContactForm() {
   );
 }
 
-const inputClass =
-  "block w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-2.5 text-[17px] text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-faint/60 focus:border-lapis focus:shadow-[0_1px_0_var(--lapis)] focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:focus:shadow-[0_1px_0_var(--danger)]";
+// Underline fields with floating labels. The label sits inside the field like a placeholder
+// and floats up when the field is focused or filled. Pure CSS (`peer`), so it also works
+// before React loads. The message's real placeholder only shows once its label has floated.
+const inputClass = cx(
+  "peer block w-full rounded-none border-0 border-b border-line bg-transparent px-0 pt-6 pb-2 text-[17px] text-ink",
+  "transition-[border-color,box-shadow] duration-200",
+  "placeholder:text-transparent focus:placeholder:text-faint/60",
+  "focus:border-lapis focus:shadow-[0_1px_0_var(--lapis)] focus:outline-none",
+  "aria-[invalid=true]:border-danger aria-[invalid=true]:focus:shadow-[0_1px_0_var(--danger)]",
+  // Keep browser autofill from painting a colored box behind the underline.
+  "autofill:shadow-[inset_0_0_0_1000px_var(--paper)] autofill:[-webkit-text-fill-color:var(--ink)]",
+  "autofill:focus:shadow-[inset_0_0_0_1000px_var(--paper),0_1px_0_var(--lapis)]",
+);
+
+const labelClass = cx(
+  "pointer-events-none absolute top-0 left-0 origin-top-left text-[17px] text-faint",
+  "translate-y-6 transition-[translate,scale,color] duration-200 ease-out-soft",
+  "peer-focus:translate-y-0 peer-focus:scale-[0.8] peer-focus:text-lapis",
+  "peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:scale-[0.8]",
+  "peer-aria-[invalid=true]:text-danger!",
+);
 
 function fieldProps(name: ContactField, error: string | undefined) {
   return {
@@ -209,10 +230,13 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={`contact-${name}`} className="text-[14px] font-medium text-faint">
-        {label}
-      </label>
-      {children}
+      <div className="relative">
+        {children}
+        {/* After the field in the DOM so `peer-*` can style it; still tied to it by htmlFor. */}
+        <label htmlFor={`contact-${name}`} className={labelClass}>
+          {label}
+        </label>
+      </div>
       {error && (
         <p id={`contact-${name}-error`} className="mt-2 text-[14px] text-danger">
           {error}
