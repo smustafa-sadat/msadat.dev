@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mustafa Sadat</title>
+<meta name="description" content="Mustafa Sadat — remote full-stack engineer building web and mobile products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfdfc; --ink:#201e1a; --faint:#6e6a62; --line:#e8e6e1;
+  --lapis:#2655c4; --lapis-soft:#eef2fb;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#161513; --ink:#ece9e3; --faint:#99948a; --line:#2b2925; --lapis:#7a9bf0; --lapis-soft:#1d2437;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Archivo',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+a{color:inherit}
+h2.sec-title{font-size:clamp(30px,4.5vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:18px}
+.lede{color:var(--faint);font-size:18px;max-width:52ch}
+section{padding:110px 0}
+::selection{background:var(--lapis);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;font-variation-settings:'wdth' 125;text-transform:uppercase;font-size:16px;letter-spacing:.01em;text-decoration:none}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{text-decoration:none;font-size:15px;color:var(--faint);transition:color .2s}
+.nav-links a:hover{color:var(--lapis)}
+@media(max-width:620px){.nav-links{gap:18px}.nav-links li:nth-child(3){display:none}}
+</style>
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#top">M·Sadat</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<!-- HERO -->
+<style>
+.hero{padding:140px 0 120px;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:15px;color:var(--faint)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2fa360;position:relative}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #2fa360;opacity:0;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.8}70%{transform:scale(1.15);opacity:0}100%{opacity:0}}
+.hero h1{font-size:clamp(46px,8.2vw,104px);font-weight:750;letter-spacing:-.03em;line-height:1.02;margin:30px 0 34px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--lapis)}
+.hero .intro{font-size:clamp(18px,2.4vw,22px);color:var(--faint);max-width:52ch;line-height:1.55}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+.btn{font:inherit;font-size:16px;font-weight:550;cursor:pointer;padding:14px 26px;border-radius:99px;border:1px solid var(--line);background:none;color:inherit;text-decoration:none;transition:border-color .2s,background .2s,color .2s}
+.btn:hover{border-color:var(--lapis);color:var(--lapis)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.primary:hover{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.hero .meta{margin-top:56px;font-size:15px;color:var(--faint);display:flex;gap:26px;flex-wrap:wrap}
+.hero .meta span{font-variant-numeric:tabular-nums}
+</style>
+<header class="hero wrap" id="top">
+  <p class="status"><span class="dot"></span>Open to roles and freelance work</p>
+  <h1>Software that <em>crosses borders.</em></h1>
+  <p class="intro">I'm Mustafa Sadat — a remote full-stack engineer with 5+ years building web and mobile products, from a production iOS marketplace to the aid-delivery systems behind it.</p>
+  <div class="hero-cta">
+    <button class="btn primary copy-email">smustafa.sadat8@gmail.com</button>
+    <a class="btn" href="#work">See my work</a>
+  </div>
+  <p class="meta"><span>Remote</span><span id="clock">—:—</span><span>UTC+4:30</span></p>
+</header>
+
+<!-- WHAT I DO -->
+<style>
+.services{border-top:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:40px 48px;margin-top:56px}
+.svc h3{font-size:19px;font-weight:650;letter-spacing:-.01em;margin-bottom:10px;padding-top:18px;border-top:2px solid var(--ink)}
+.svc p{font-size:15.5px;color:var(--faint)}
+</style>
+<section class="services"><div class="wrap">
+  <h2 class="sec-title">What I do</h2>
+  <p class="lede">Full products, end to end — the screen people touch and the systems underneath it.</p>
+  <div class="svc-grid">
+    <div class="svc"><h3>Web applications</h3><p>Production apps and storefronts with React, Next.js and Tailwind — fast, clean, built to ship.</p></div>
+    <div class="svc"><h3>Mobile apps</h3><p>React Native apps live on the App Store, with over-the-air updates that skip the review queue.</p></div>
+    <div class="svc"><h3>APIs &amp; backends</h3><p>Custom endpoints, admin dashboards and multi-tenant systems with Node, Express and MongoDB.</p></div>
+    <div class="svc"><h3>CMS &amp; commerce</h3><p>WordPress, Webflow and Shopify builds for teams that need a site working yesterday.</p></div>
+  </div>
+</div></section>
+
+<!-- WORK -->
+<style>
+.worksec{border-top:1px solid var(--line)}
+.work-list{margin-top:40px}
+.work-item{border-bottom:1px solid var(--line)}
+.work-head{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:30px 0}
+.work-head:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
+.work-head h3{font-size:clamp(24px,3.4vw,34px);font-weight:650;letter-spacing:-.02em;transition:color .2s}
+.work-head:hover h3{color:var(--lapis)}
+.work-head .what{font-size:15px;color:var(--faint);text-align:right;flex-shrink:0}
+.work-body{overflow:hidden;max-height:0;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.work-item.open .work-body{max-height:320px}
+.work-body p{color:var(--faint);font-size:16.5px;max-width:58ch}
+.work-body p a{color:var(--lapis)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 30px;list-style:none}
+.tags li{font-size:13px;padding:4px 12px;border-radius:99px;background:var(--lapis-soft);color:var(--lapis)}
+</style>
+<section class="worksec" id="work"><div class="wrap">
+  <h2 class="sec-title">Selected work</h2>
+  <p class="lede">Six things I've built or help build — click any of them.</p>
+  <div class="work-list">
+    <div class="work-item">
+      <button class="work-head" aria-expanded="false"><h3>Aseel App</h3><span class="what">Mobile · live on iOS</span></button>
+      <div class="work-body">
+        <p>A React Native marketplace connecting Afghan artisans and humanitarian aid to the world — live in production on the App Store, shipping over-the-air updates without waiting on store review.</p>
+        <ul class="tags"><li>React Native</li><li>Redux</li><li>iOS</li><li>OTA updates</li></ul>
+      </div>
+    </div>
+    <div class="work-item">
+      <button class="work-head" aria-expanded="false"><h3>AidOS</h3><span class="what">Multi-tenant platform</span></button>
+      <div class="work-body">
+        <p>Aseel's Aid Operation System — a multi-tenant platform where organizations run their own aid programmes. I build custom modules across the system and its admin dashboard.</p>
+        <ul class="tags"><li>Node.js</li><li>Express</li><li>Multi-tenancy</li><li>MongoDB</li></ul>
+      </div>
+    </div>
+    <div class="work-item">
+      <button class="work-head" aria-expanded="false"><h3>aseelapp.com</h3><span class="what">E-commerce</span></button>
+      <div class="work-body">
+        <p>The web storefront behind the brand — new UI components, API integrations and custom endpoints for a store selling handmade goods to buyers worldwide.</p>
+        <ul class="tags"><li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Node.js</li></ul>
+      </div>
+    </div>
+    <div class="work-item">
+      <button class="work-head" aria-expanded="false"><h3>Atalan App</h3><span class="what">Field operations</span></button>
+      <div class="work-body">
+        <p>Order-processing and identity tools for delivery agents working in low-connectivity areas — built for the field, not the office.</p>
+        <ul class="tags"><li>React Native</li><li>Offline-first</li></ul>
+      </div>
+    </div>
+    <div class="work-item">
+      <button class="work-head" aria-expanded="false"><h3>EasyCar</h3><span class="what">Personal project</span></button>
+      <div class="work-body">
+        <p>A free eCommerce platform where consumers and businesses sell, buy, rent and find cars across categories — a full MERN build, end to end.</p>
+        <ul class="tags"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Tailwind CSS</li></ul>
+      </div>
+    </div>
+    <div class="work-item">
+      <button class="work-head" aria-expanded="false"><h3>MovieList</h3><span class="what">Personal project</span></button>
+      <div class="work-body">
+        <p>A movie browser built on the IMDb API — one of my earliest React projects, still live at <a href="https://movie-list7.netlify.app" target="_blank" rel="noopener">movie-list7.netlify.app</a>.</p>
+        <ul class="tags"><li>React</li><li>Context API</li><li>CSS</li></ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<style>
+.xpsec{border-top:1px solid var(--line)}
+.xp{display:grid;grid-template-columns:170px 1fr;gap:8px 40px;padding:34px 0;border-bottom:1px solid var(--line)}
+.xp:last-of-type{border-bottom:0}
+.xp time{font-size:15px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:4px}
+.xp h3{font-size:21px;font-weight:650;letter-spacing:-.01em}
+.xp .org{font-size:15px;color:var(--lapis);margin:2px 0 10px}
+.xp p{font-size:16px;color:var(--faint);grid-column:2;max-width:58ch}
+@media(max-width:620px){.xp{grid-template-columns:1fr}.xp p{grid-column:1}}
+</style>
+<section class="xpsec" id="experience"><div class="wrap">
+  <h2 class="sec-title">Experience</h2>
+  <div style="margin-top:30px">
+    <div class="xp">
+      <time>Jan 2023 — Now</time>
+      <div><h3>Full-Stack Developer</h3><p class="org">Aseel · Remote</p></div>
+      <p>Building across the whole stack: the aseelapp.com storefront, custom API endpoints, admin dashboard modules, the AidOS multi-tenant platform, and the Atalan and Aseel mobile apps in React Native.</p>
+    </div>
+    <div class="xp">
+      <time>Jan 2020 — Nov 2021</time>
+      <div><h3>Web Developer</h3><p class="org">LastWeb · Remote, US</p></div>
+      <p>Built and maintained custom WordPress and HTML5 sites, handled advanced theme customization with third-party vendors, and pair-programmed across a distributed team.</p>
+    </div>
+    <div class="xp">
+      <time>2018 — 2022</time>
+      <div><h3>BSc Computer Science</h3><p class="org">Software Engineering</p></div>
+      <p>Software engineering, data science, data structures, software quality assurance and networking.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<style>
+.aboutsec{border-top:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;margin-top:40px}
+.about-grid>div>p{color:var(--faint);font-size:17px;max-width:54ch}
+.about-grid>div>p+p{margin-top:16px}
+.stack h3{font-size:15px;font-weight:600;color:var(--faint);margin:22px 0 8px}
+.stack h3:first-child{margin-top:0}
+.stack p{font-size:15.5px;line-height:1.7}
+@media(max-width:720px){.about-grid{grid-template-columns:1fr}}
+</style>
+<section class="aboutsec" id="about"><div class="wrap">
+  <h2 class="sec-title">About</h2>
+  <div class="about-grid">
+    <div>
+      <p>Five-plus years ago I started building WordPress sites for clients on the other side of the planet. Today I work across a production iOS app, a storefront, and the aid platforms behind them — software used by artisans, aid organizations and delivery agents in some of the hardest places to ship software.</p>
+      <p>I care about products that actually reach people: fast interfaces, honest copy, systems that keep working when the connection doesn't. Always learning, always shipping.</p>
+    </div>
+    <div class="stack">
+      <h3>Frontend</h3><p>React, Next.js, React Native, Redux, Tailwind CSS, JavaScript</p>
+      <h3>Backend</h3><p>Node.js, Express, MongoDB, Python</p>
+      <h3>Platforms</h3><p>WordPress, Webflow, Shopify, Git, Netlify, Heroku</p>
+      <h3>Languages</h3><p>English, Dari, Pashto</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<style>
+.contactsec{border-top:1px solid var(--line);padding-bottom:90px}
+.contactsec h2{font-size:clamp(38px,6vw,68px);font-weight:720;letter-spacing:-.025em;line-height:1.05;max-width:16ch}
+.contactsec .lede{margin-top:20px}
+.contact-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+footer{border-top:1px solid var(--line);padding:34px 0;font-size:14px;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section class="contactsec" id="contact"><div class="wrap">
+  <h2>Let's build something that ships.</h2>
+  <p class="lede">Hiring, or have a project that needs a safe pair of hands? My inbox is open — I usually reply within a day.</p>
+  <div class="contact-row">
+    <button class="btn primary copy-email">smustafa.sadat8@gmail.com</button>
+    <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Mustafa Sadat</span>
+  <span>msadat.dev</span>
+</div></footer>
+
+<script>
+// Clock: fixed UTC+4:30 offset
+const clock=document.getElementById('clock');
+function tick(){
+  try{
+    clock.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'}).format(Date.now()+270*60000)+' my time';
+  }catch(e){clock.textContent=''}
+}
+tick();setInterval(tick,15000);
+
+// Expandable work rows
+document.querySelectorAll('.work-head').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement,open=item.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open);
+  });
+});
+
+// Copy email (both buttons)
+document.querySelectorAll('.copy-email').forEach(b=>{
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('smustafa.sadat8@gmail.com');}catch(e){}
+    const old=b.textContent;
+    b.textContent='Copied';
+    setTimeout(()=>b.textContent=old,1500);
+  });
+});
+</script>
+</body>
+</html>
