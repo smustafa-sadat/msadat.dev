@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+/* ── Tokens (docs/BRIEF.md › Design system) ─────────────────────────── */
+
+/*
+ * Each token is light-dark(<light>, <dark>). Which one applies follows `color-scheme`:
+ * the system setting by default, or the visitor's choice from the nav toggle,
+ * which sets <html data-theme> (see src/lib/theme.ts).
+ */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fdfdfc, #161513);
+  --ink: light-dark(#201e1a, #ece9e3);
+  --faint: light-dark(#6e6a62, #99948a);
+  --line: light-dark(#e8e6e1, #2b2925);
+  --lapis: light-dark(#2655c4, #7a9bf0);
+  --lapis-soft: light-dark(#eef2fb, #1d2437);
+  /* Text on a lapis background: white on deep blue, near-black on light blue. */
+  --on-lapis: light-dark(#ffffff, #161513);
+  /* Form errors only. */
+  --danger: light-dark(#b42318, #f97066);
+  --code-bg: light-dark(#f7f6f3, #1c1b18);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+}
+
+/* `dark:` works for both the system setting and the toggle. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-lapis: var(--lapis);
+  --color-lapis-soft: var(--lapis-soft);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-rise: rise 0.7s var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ── Base ───────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--lapis);
+    color: var(--on-lapis);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lapis);
+    outline-offset: 3px;
+  }
+
+  /* Clear the sticky nav when jumping to a heading anchor. */
+  :is(h2, h3)[id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Components ─────────────────────────────────────────────────────── */
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1060px;
+    margin-inline: auto;
+    padding-inline: 28px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 550;
+    line-height: 1.2;
+    padding: 14px 26px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .btn:hover {
+    border-color: var(--lapis);
+    color: var(--lapis);
+  }
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover {
+    background: var(--lapis);
+    border-color: var(--lapis);
+    color: var(--on-lapis);
+  }
+
+  /* Long-form post body (MDX). */
+  .post {
+    font-size: 18px;
+    line-height: 1.75;
+  }
+  .post > * + * {
+    margin-top: 1.25em;
+  }
+  .post h2 {
+    margin-top: 2.4em;
+    font-size: 28px;
+    font-weight: 680;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .post h3 {
+    margin-top: 2em;
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .post :is(h2, h3) + * {
+    margin-top: 0.75em;
+  }
+  .post a {
+    color: var(--lapis);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--lapis) 35%, transparent);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
+  }
+  .post a:hover {
+    text-decoration-color: var(--lapis);
+  }
+  .post :is(h2, h3) a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .post strong {
+    font-weight: 650;
+  }
+  .post ul,
+  .post ol {
+    padding-left: 1.3em;
+  }
+  .post ul {
+    list-style: disc;
+  }
+  .post ol {
+    list-style: decimal;
+  }
+  .post li + li {
+    margin-top: 0.4em;
+  }
+  .post li::marker {
+    color: var(--faint);
+  }
+  .post blockquote {
+    border-left: 2px solid var(--lapis);
+    padding-left: 1.1em;
+    color: var(--faint);
+  }
+  .post hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: 3em;
+  }
+  .post img {
+    border-radius: 12px;
+    border: 1px solid var(--line);
+  }
+  .post table {
+    width: 100%;
+    font-size: 16px;
+    border-collapse: collapse;
+  }
+  .post :is(th, td) {
+    text-align: left;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .post th {
+    font-weight: 600;
+  }
+  .post :not(pre) > code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    background: var(--lapis-soft);
+    color: var(--lapis);
+  }
+  .post pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14.5px;
+    line-height: 1.7;
+    padding: 18px 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--code-bg);
+    overflow-x: auto;
+  }
+  .post [data-rehype-pretty-code-title] {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    color: var(--faint);
+    margin-bottom: 8px;
+  }
+  /* rehype-pretty-code emits both themes as CSS variables. */
+  .post pre code span {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
+  }
+}
+
+/* Theme switch: a short cross-fade (View Transitions), and no per-element color
+   transitions fighting it. The toggle skips the fade for reduced motion. */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+/* ── Utilities ──────────────────────────────────────────────────────── */
+
+/* Archivo's width axis: the logo and name are set ultra-expanded. */
+@utility font-expanded {
+  font-variation-settings: "wdth" 125;
+}
