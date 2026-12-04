@@ -32,9 +32,8 @@ export const site = {
   email: "hi@msadat.dev",
   /** Label on the email buttons. They open the visitor's mail app addressed to `email`. */
   emailLabel: "Let's talk",
+  // Never a city: "Remote" only (Mustafa, 2026-12-04). Shown in the home share image footer.
   location: "Remote",
-  timeZone: "UTC",
-  utcOffset: "UTC+4:30",
   // Used for the current Aseel role and JSON-LD jobTitle. Mustafa chose this over the CV's "Full-Stack Developer" (2026-12-04).
   role: "Full-Stack Engineer",
   copyrightYear: 2026,
@@ -143,7 +142,7 @@ export const experience: { title: string; items: ExperienceItem[] } = {
     {
       period: "Jan 2020 – Nov 2021",
       title: "Web Developer",
-      org: "LastWeb · Remote, US",
+      org: "LastWeb · Remote",
       summary:
         "Built and maintained custom WordPress and HTML5 sites, handled advanced theme customization with third-party vendors, and pair-programmed across a distributed team.",
     },

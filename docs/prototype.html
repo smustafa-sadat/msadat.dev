@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mustafa Sadat</title>
-<meta name="description" content="Mustafa Sadat — remote full-stack engineer building web and mobile products.">
+<meta name="description" content="Mustafa Sadat, a remote full-stack engineer building web and mobile products.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
@@ -66,18 +66,15 @@ nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 8
 .btn:hover{border-color:var(--lapis);color:var(--lapis)}
 .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn.primary:hover{background:var(--lapis);border-color:var(--lapis);color:#fff}
-.hero .meta{margin-top:56px;font-size:15px;color:var(--faint);display:flex;gap:26px;flex-wrap:wrap}
-.hero .meta span{font-variant-numeric:tabular-nums}
 </style>
 <header class="hero wrap" id="top">
   <p class="status"><span class="dot"></span>Open to roles and freelance work</p>
   <h1>Software that <em>crosses borders.</em></h1>
-  <p class="intro">I'm Mustafa Sadat — a remote full-stack engineer with 5+ years building web and mobile products, from a production iOS marketplace to the aid-delivery systems behind it.</p>
+  <p class="intro">I'm Mustafa Sadat, a remote full-stack engineer with 5+ years building web and mobile products, from a production iOS marketplace to the aid-delivery systems behind it.</p>
   <div class="hero-cta">
     <button class="btn primary copy-email">smustafa.sadat8@gmail.com</button>
     <a class="btn" href="#work">See my work</a>
   </div>
-  <p class="meta"><span>Remote</span><span id="clock">—:—</span><span>UTC+4:30</span></p>
 </header>
 
 <!-- WHAT I DO -->
@@ -248,15 +245,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div></footer>
 
 <script>
-// Clock: fixed UTC+4:30 offset
-const clock=document.getElementById('clock');
-function tick(){
-  try{
-    clock.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'}).format(Date.now()+270*60000)+' my time';
-  }catch(e){clock.textContent=''}
-}
-tick();setInterval(tick,15000);
-
 // Expandable work rows
 document.querySelectorAll('.work-head').forEach(btn=>{
   btn.addEventListener('click',()=>{

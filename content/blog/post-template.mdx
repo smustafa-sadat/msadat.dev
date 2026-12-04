@@ -29,14 +29,12 @@ Paragraphs are plain Markdown. **Bold** and *italic* work, and so do [internal l
 
 Highlighting runs at build time with Shiki, in light and dark themes, so it costs nothing at request time.
 
-```tsx title="local-clock.tsx"
-const format = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "UTC",
-});
-
-export const utcTime = () => format.format(new Date());
+```ts title="slugify.ts"
+export const slugify = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 ```
 
 ## Tables

@@ -64,7 +64,7 @@ Optional: `CONTACT_TO` changes where messages go (default: the email in `src/con
 
 ## What's included
 
-- Homepage ported from the prototype: hero with live clock, services, expandable work rows, experience, about, contact form
+- Homepage ported from the prototype: hero, services, expandable work rows, experience, about, contact form
 - `/blog` + `/blog/[slug]` from MDX, reading time, drafts
 - SEO: per-page metadata and canonicals, Open Graph images (prerendered), `sitemap.xml`, `robots.txt`, RSS at `/feed.xml`, JSON-LD (Person, WebSite, BlogPosting)
 - Light/dark mode (follows the system, toggle in the nav), reduced-motion support, print stylesheet (the homepage prints as a one-pager CV)

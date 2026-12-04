@@ -31,7 +31,6 @@ export function personJsonLd() {
         jobTitle: site.role,
         description: site.description,
         worksFor: { "@type": "Organization", name: "Aseel", url: "https://aseelapp.com" },
-        homeLocation: { "@type": "Place", name: site.location },
         knowsLanguage: ["English", "Dari", "Pashto"],
         knowsAbout: about.stack
           .filter((group) => group.label !== "Languages")

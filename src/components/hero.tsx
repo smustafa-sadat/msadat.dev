@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { hero, site } from "@/content/site";
 import { EmailLink } from "@/components/email-link";
-import { LocalClock } from "@/components/local-clock";
 import { SocialIconLinks, socialLinksText } from "@/components/social-links";
 
 export function Hero() {
@@ -33,12 +32,6 @@ export function Hero() {
         {site.email} · {site.domain}
         <br />
         {socialLinksText()}
-      </p>
-
-      <p className="mt-14 flex flex-wrap gap-x-[26px] gap-y-2 text-[15px] text-faint tabular-nums">
-        <span>{site.location}</span>
-        <LocalClock />
-        <span>{site.utcOffset}</span>
       </p>
     </section>
   );

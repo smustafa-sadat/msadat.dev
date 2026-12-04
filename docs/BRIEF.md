@@ -4,7 +4,7 @@ Handoff doc for Claude Code. This captures everything decided in the design conv
 
 ## Who
 
-Mustafa Sadat — remote full-stack engineer. 5+ years web + mobile.
+Mustafa Sadat: remote full-stack engineer. 5+ years web + mobile.
 Currently at Aseel (aseelapp.com) building the storefront, AidOS, and React Native apps.
 Email: smustafa.sadat8@gmail.com (CV). On the site: hi@msadat.dev (2026-12-04).
 
@@ -28,7 +28,6 @@ Inspired by clay.global (light palette, big confident headline, short plain copy
 **Signature elements (keep these):**
 - Hero headline: "Software that crosses borders." (lapis on "crosses borders")
 - ~~Availability status with pulsing green dot: "Open to roles and freelance work"~~ (removed 2026-12-04)
-- Live clock (fixed UTC+4:30 offset) + "UTC+4:30" in hero meta
 - ~~Copy-email buttons with "Copied" feedback~~ → "Let's talk" buttons that open a mail to Mustafa (2026-12-04)
 - Work list = expandable rows (click to reveal description + tech tags), not cards
 - Single load animation on hero only; respect `prefers-reduced-motion`
@@ -36,10 +35,10 @@ Inspired by clay.global (light palette, big confident headline, short plain copy
 ## Site structure (as built in prototype)
 
 1. Sticky nav: "M·Sadat" logo + Work / Experience / About / Contact
-2. Hero: status, headline, intro, email + "See my work" CTAs, location/clock meta
+2. Hero: status, headline, intro, email + "See my work" CTAs
 3. What I do: 4 service blocks (Web applications, Mobile apps, APIs & backends, CMS & commerce)
 4. Selected work (6 expandable rows): Aseel App, AidOS, aseelapp.com, Atalan App, EasyCar, MovieList
-5. Experience: Aseel (Jan 2023–now), LastWeb (Jan 2020–Nov 2021, remote US), BSc CS, Software Engineering (2018–2022)
+5. Experience: Aseel (Jan 2023–now), LastWeb (Jan 2020–Nov 2021, remote), BSc CS, Software Engineering (2018–2022)
 6. About: story paragraphs + stack groups (Frontend / Backend / Platforms / Languages: English, Dari, Pashto)
 7. Contact: "Let's build something that ships." + email copy + GitHub/LinkedIn buttons. In the repo: plus a contact form sent through Resend (2026-12-04)
 8. Footer: © 2026 Mustafa Sadat · msadat.dev
@@ -76,3 +75,5 @@ All section copy is final-ish draft; content details came from Mustafa's CV.
 - 2026-12-04: Mustafa chose "Full-Stack Engineer" as his title (over "Full-Stack Developer" and "Technical Lead"), and hi@msadat.dev as the public email. It replaces the Gmail address on the site and is both the sender and the recipient of contact form mail.
 - 2026-12-04: GitHub and LinkedIn added to the hero as round icon buttons next to the CTAs (also still in Contact, and printed under the email on the CV printout). A GitHub activity section was tried and dropped at Mustafa's request.
 - 2026-12-04: Mustafa chose a new logo, the `<M/>` mark ("a self-closing component. You, as a React component."; source in docs/logo-source.png). It replaces the ultra-expanded "M·SADAT" wordmark in the header, the browser tab icon and the share images, and is the iPhone home-screen icon. With no text logo left, the font's width axis was removed (font files 210 KB to 81 KB).
+- 2026-12-04: Mustafa asked to remove the city from the site and the repo, and to list work as remote. Location and both jobs read "Remote", the degree shows its field without the university name, the footer is just the domain. JSON-LD no longer has homeLocation or alumniOf.
+- 2026-12-04: Mustafa removed the hero meta row (location, live clock, UTC offset) and asked for no time or time zone anywhere. The clock component is deleted.

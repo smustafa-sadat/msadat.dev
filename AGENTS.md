@@ -20,7 +20,7 @@ This Next.js version is newer than most training data. Check `node_modules/next/
 ## Where things live
 
 - `src/content/site.ts`: **all copy** (hero, services, work, experience, about, contact, links). Change words here, not in components.
-- `src/components/`: one file per section. Only `contact-form`, `local-clock`, `theme-toggle`, `work-list` are client components.
+- `src/components/`: one file per section. Only `contact-form`, `theme-toggle`, `work-list` are client components.
 - `src/app/`: routes. `blog/` (index + `[slug]`), `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, `feed.xml/route.ts`, `contact/thanks` (no-JS form success page), `api/contact/route.ts` (dev only, see below).
 - Contact form: `src/components/contact-form.tsx` (UI), `src/lib/contact.ts` (validation shared by browser and server), `src/lib/contact-handler.ts` (the API: checks, rate limit, Resend). `worker.ts` is the Worker entry and calls the handler for `/api/contact`.
 - `content/blog/*.mdx`: posts. Frontmatter `title`, `date`, `summary` required; `tags`, `updated`, `draft` optional. Start from `post-template.mdx`.
@@ -44,7 +44,7 @@ This Next.js version is newer than most training data. Check `node_modules/next/
 - Short, plain, confident. No "Hi, I'm a developer 👋".
 - No em dashes or double hyphens in site copy (Aseel writing standard). Use a colon, comma or full stop. En dashes are fine in date ranges.
 - Facts (titles, dates, employers, projects) come from the CV via the brief. Don't invent new ones; ask.
-- Phone number stays off the site.
+- Phone number stays off the site. So does the city: location is "Remote" and work places are "Remote". No clock, time zone or UTC offset either.
 
 ## Platform constraints (Cloudflare Workers free plan)
 
