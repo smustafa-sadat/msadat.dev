@@ -2,13 +2,9 @@ import { contact, site } from "@/content/site";
 import { ContactForm } from "@/components/contact-form";
 import { EmailLink } from "@/components/email-link";
 import { Lede } from "@/components/section";
+import { socialLinks } from "@/components/social-links";
 
 export function Contact() {
-  const links = [
-    { href: site.social.github, label: "GitHub" },
-    { href: site.social.linkedin, label: "LinkedIn" },
-  ].filter((link) => link.href);
-
   return (
     <section
       id="contact"
@@ -28,7 +24,7 @@ export function Contact() {
             <Lede className="max-w-[40ch]">{contact.lede}</Lede>
             <div className="mt-8 flex flex-wrap gap-3 print:hidden">
               <EmailLink variant="secondary" label={contact.emailLabel} />
-              {links.map((link) => (
+              {socialLinks().map((link) => (
                 <a
                   key={link.label}
                   href={link.href}

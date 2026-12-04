@@ -2,6 +2,7 @@ import Link from "next/link";
 import { hero, site } from "@/content/site";
 import { EmailLink } from "@/components/email-link";
 import { LocalClock } from "@/components/local-clock";
+import { SocialIconLinks, socialLinksText } from "@/components/social-links";
 
 export function Hero() {
   return (
@@ -21,14 +22,17 @@ export function Hero() {
         {hero.intro}
       </p>
 
-      <div className="mt-11 flex flex-wrap gap-3.5 print:hidden">
+      <div className="mt-11 flex flex-wrap items-center gap-3.5 print:hidden">
         <EmailLink />
         <Link href="#work" className="btn">
           See my work
         </Link>
+        <SocialIconLinks />
       </div>
       <p className="mt-6 hidden print:block">
         {site.email} · {site.domain}
+        <br />
+        {socialLinksText()}
       </p>
 
       <p className="mt-14 flex flex-wrap gap-x-[26px] gap-y-2 text-[15px] text-faint tabular-nums">
