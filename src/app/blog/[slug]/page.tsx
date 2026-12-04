@@ -52,7 +52,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         href="/blog"
         className="text-[15px] text-faint transition-colors hover:text-lapis print:hidden"
       >
-        ← Writing
+        ← Blog
       </Link>
 
       <header className="mt-10 animate-rise">
@@ -83,7 +83,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <div className="mt-6 flex flex-wrap gap-3.5">
             <EmailLink />
             <Link href="/blog" className="btn">
-              More writing
+              More posts
             </Link>
           </div>
         </footer>

@@ -37,6 +37,12 @@ export const site = {
   // Used for the current Aseel role and JSON-LD jobTitle. Mustafa chose this over the CV's "Full-Stack Developer" (2026-12-04).
   role: "Full-Stack Engineer",
   copyrightYear: 2026,
+  /** JSON-LD `knowsAbout` only (src/lib/seo.ts). From the CV's skills list. */
+  skills: [
+    "React", "Next.js", "React Native", "Redux", "Tailwind CSS", "JavaScript",
+    "Node.js", "Express", "MongoDB", "Python",
+    "WordPress", "Webflow", "Shopify", "Git", "Netlify", "Heroku",
+  ],
   // Empty links are hidden, never rendered as placeholders. Also used for JSON-LD sameAs.
   social: {
     github: "https://github.com/mustafa-sadat",
@@ -44,10 +50,11 @@ export const site = {
   },
 };
 
+/** The first section. The intro folds in one line from the old About section (merged 2026-12-04). */
 export const hero = {
   headline: { lead: "Software that", accent: "crosses borders." },
   intro:
-    "I'm Mustafa Sadat, a remote full-stack engineer with 5+ years building web and mobile products, from a production iOS marketplace to the aid-delivery systems behind it.",
+    "I'm Mustafa Sadat, a remote full-stack engineer. For 5+ years I've built web and mobile products, from a production iOS marketplace to the aid systems behind it, for some of the hardest places to ship software.",
 };
 
 export const services = {
@@ -156,22 +163,8 @@ export const experience: { title: string; items: ExperienceItem[] } = {
   ],
 };
 
-export const about = {
-  title: "About",
-  paragraphs: [
-    "Five-plus years ago I started building WordPress sites for clients on the other side of the planet. Today I work across a production iOS app, a storefront, and the aid platforms behind them: software used by artisans, aid organizations and delivery agents in some of the hardest places to ship software.",
-    "I care about products that actually reach people: fast interfaces, honest copy, systems that keep working when the connection doesn't. Always learning, always shipping.",
-  ],
-  stack: [
-    { label: "Frontend", items: "React, Next.js, React Native, Redux, Tailwind CSS, JavaScript" },
-    { label: "Backend", items: "Node.js, Express, MongoDB, Python" },
-    { label: "Platforms", items: "WordPress, Webflow, Shopify, Git, Netlify, Heroku" },
-    { label: "Languages", items: "English, Dari, Pashto" },
-  ],
-};
-
 export const writing = {
-  title: "Writing",
+  title: "Blog",
   lede: "Notes on building and shipping software.",
   empty: "The first post is on its way.",
 };

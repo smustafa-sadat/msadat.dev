@@ -66,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Nav showWriting={hasPosts} />
+        <Nav />
         <main id="main" className="flex-1">
           {children}
         </main>

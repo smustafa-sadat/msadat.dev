@@ -6,7 +6,6 @@ import { Hero } from "@/components/hero";
 import { Services } from "@/components/services";
 import { Work } from "@/components/work";
 import { Experience } from "@/components/experience";
-import { About } from "@/components/about";
 import { Writing } from "@/components/writing";
 import { Contact } from "@/components/contact";
 
@@ -22,7 +21,6 @@ export default function Home() {
       <Services />
       <Work />
       <Experience />
-      <About />
       <Writing posts={allPosts} />
       <Contact />
     </>

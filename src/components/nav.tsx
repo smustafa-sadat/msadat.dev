@@ -6,12 +6,11 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 type NavItem = { href: string; label: string; hideOnSmall?: boolean };
 
-export function Nav({ showWriting }: { showWriting: boolean }) {
+export function Nav() {
   const items: NavItem[] = [
     { href: "/#work", label: "Work" },
     { href: "/#experience", label: "Experience", hideOnSmall: true },
-    { href: "/#about", label: "About", hideOnSmall: true },
-    ...(showWriting ? [{ href: "/blog", label: "Writing" }] : []),
+    { href: "/blog", label: "Blog" },
     { href: "/#contact", label: "Contact" },
   ];
 

@@ -19,7 +19,7 @@ This Next.js version is newer than most training data. Check `node_modules/next/
 
 ## Where things live
 
-- `src/content/site.ts`: **all copy** (hero, services, work, experience, about, contact, links). Change words here, not in components.
+- `src/content/site.ts`: **all copy** (hero, services, work, experience, contact, links). Change words here, not in components.
 - `src/components/`: one file per section. Only `contact-form`, `theme-toggle`, `work-list` are client components.
 - `src/app/`: routes. `blog/` (index + `[slug]`), `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, `feed.xml/route.ts`, `contact/thanks` (no-JS form success page), `api/contact/route.ts` (dev only, see below).
 - Contact form: `src/components/contact-form.tsx` (UI), `src/lib/contact.ts` (validation shared by browser and server), `src/lib/contact-handler.ts` (the API: checks, rate limit, Resend). `worker.ts` is the Worker entry and calls the handler for `/api/contact`.

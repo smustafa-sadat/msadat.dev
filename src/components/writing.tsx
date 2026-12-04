@@ -9,9 +9,9 @@ export function Writing({ posts }: { posts: PostMeta[] }) {
   if (posts.length === 0) return null;
 
   return (
-    <Section id="writing" className="print:hidden">
+    <Section id="blog" className="print:hidden">
       <div className="flex items-baseline justify-between gap-6">
-        <SectionTitle id="writing">{writing.title}</SectionTitle>
+        <SectionTitle id="blog">{writing.title}</SectionTitle>
         <Link
           href="/blog"
           className="shrink-0 text-[15px] text-faint transition-colors hover:text-lapis"

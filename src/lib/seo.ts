@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { PostMeta } from "@/lib/post-meta";
-import { about, site } from "@/content/site";
+import { site, writing } from "@/content/site";
 
 export const absoluteUrl = (path = "/") => new URL(path, site.url).toString();
 
@@ -14,7 +14,7 @@ export function alternates(path: string): Metadata["alternates"] {
   return {
     canonical: path,
     types: {
-      "application/rss+xml": [{ url: "/feed.xml", title: `${site.name} · Writing` }],
+      "application/rss+xml": [{ url: "/feed.xml", title: `${site.name} · ${writing.title}` }],
     },
   };
 }
@@ -32,9 +32,7 @@ export function personJsonLd() {
         description: site.description,
         worksFor: { "@type": "Organization", name: "Aseel", url: "https://aseelapp.com" },
         knowsLanguage: ["English", "Dari", "Pashto"],
-        knowsAbout: about.stack
-          .filter((group) => group.label !== "Languages")
-          .flatMap((group) => group.items.split(", ")),
+        knowsAbout: site.skills,
         ...(socialLinks.length ? { sameAs: socialLinks } : {}),
       },
       {

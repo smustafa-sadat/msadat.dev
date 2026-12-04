@@ -30,7 +30,7 @@ Node 20.9+ required.
 
 3. Write in Markdown/MDX. Code blocks are highlighted at build time.
 
-Drafts show in `npm run dev` only. Production builds leave them out of the pages, sitemap and RSS. The homepage "Writing" section and the nav link appear once there is a published post.
+Drafts show in `npm run dev` only. Production builds leave them out of the pages, sitemap and RSS. The "Blog" link is always in the nav (the blog index says "The first post is on its way." until then); the homepage "Blog" section and the RSS link appear once there is a published post.
 
 ## Edit the site
 
@@ -64,7 +64,7 @@ Optional: `CONTACT_TO` changes where messages go (default: the email in `src/con
 
 ## What's included
 
-- Homepage ported from the prototype: hero, services, expandable work rows, experience, about, contact form
+- Homepage ported from the prototype: hero (intro, CTAs with GitHub and LinkedIn icons), services, expandable work rows, experience, contact form
 - `/blog` + `/blog/[slug]` from MDX, reading time, drafts
 - SEO: per-page metadata and canonicals, Open Graph images (prerendered), `sitemap.xml`, `robots.txt`, RSS at `/feed.xml`, JSON-LD (Person, WebSite, BlogPosting)
 - Light/dark mode (follows the system, toggle in the nav), reduced-motion support, print stylesheet (the homepage prints as a one-pager CV)
