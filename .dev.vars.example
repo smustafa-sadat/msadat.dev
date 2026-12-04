@@ -1,0 +1,12 @@
+# Copy to .dev.vars (gitignored). Used by `npm run dev` and `npm run preview`.
+NEXTJS_ENV=development
+
+# Contact form (Resend). Create a key at https://resend.com/api-keys
+RESEND_API_KEY=
+
+# Optional. Sender address. Empty means "msadat.dev <hi@msadat.dev>", which needs msadat.dev verified in Resend.
+# To test before that: CONTACT_FROM="onboarding@resend.dev" and CONTACT_TO=<the email your Resend account uses>
+CONTACT_FROM=
+
+# Optional. Where messages go. Defaults to the email in src/content/site.ts (hi@msadat.dev).
+CONTACT_TO=
