@@ -1,0 +1,52 @@
+---
+title: "Post template"
+date: 2026-12-04
+summary: "Every element a post can use, in one place. Copy this file to start a new post."
+tags: ["meta"]
+draft: true
+---
+
+Drafts (`draft: true`) only show in `npm run dev`. They never reach the production build, the sitemap or the RSS feed. Copy this file to `content/blog/your-post-slug.mdx`, change the frontmatter, delete the body, and write.
+
+The file name is the URL: `content/blog/shipping-ota-updates.mdx` becomes `/blog/shipping-ota-updates`.
+
+## A section heading
+
+Paragraphs are plain Markdown. **Bold** and *italic* work, and so do [internal links](/#work) and [external links](https://nextjs.org) (these open in a new tab). Inline code looks like `npm run dev`.
+
+### A smaller heading
+
+- Lists keep their markers quiet
+- so the words do the work
+- and long items wrap without crowding the next one
+
+1. Numbered lists
+2. work the same way
+
+> A blockquote, for the line you want people to remember.
+
+## Code
+
+Highlighting runs at build time with Shiki, in light and dark themes, so it costs nothing at request time.
+
+```tsx title="local-clock.tsx"
+const format = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "UTC",
+});
+
+export const utcTime = () => format.format(new Date());
+```
+
+## Tables
+
+| Limit                | Workers free plan |
+| -------------------- | ----------------- |
+| Compressed size      | 3 MiB             |
+| CPU time per request | 10 ms             |
+| Requests per day     | 100,000           |
+
+---
+
+That's everything. Delete this post or keep it as a draft for reference.
