@@ -54,7 +54,7 @@ export const site = {
 export const hero = {
   headline: { lead: "Software that", accent: "crosses borders." },
   intro:
-    "I'm Mustafa Sadat, a remote full-stack engineer. For 5+ years I've built web and mobile products, from a production iOS marketplace to the aid systems behind it, for some of the hardest places to ship software.",
+    "I'm Mustafa, a remote full-stack engineer. For 5+ years I've built web and mobile products, from a production iOS marketplace to the aid systems behind it, for some of the hardest places to ship software.",
 };
 
 export const services = {
